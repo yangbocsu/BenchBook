@@ -21,6 +21,8 @@ for p in sorted(Path('notes').rglob('*.md')):
 assert 'rs485' in data
 for d in data.values():assert set(d['related'])<=data.keys(),d
 html=Path('src/template.html').read_text(encoding='utf8').replace('/*DATA*/',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'))
+html=html.replace('/*LABCSS*/',Path('src/lab.css').read_text(encoding='utf8'))
+html=html.replace('/*LABJS*/','\n'.join(Path('src',name).read_text(encoding='utf8') for name in ['modbus.js','lab.js']))
 Path('docs').mkdir(exist_ok=True)
 Path('docs/index.html').write_text(html,encoding='utf8')
 Path('docs/.nojekyll').touch()
